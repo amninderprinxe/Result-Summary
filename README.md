@@ -4,7 +4,6 @@ A clean, responsive **Result Summary** card built with HTML and CSS. It displays
 
 ## Live Demo
 * **GitHub Pages:** [https://amninderprinxe.github.io/Result-Summary/](https://amninderprinxe.github.io/Result-Summary/)
-* **Vercel:** [https://result-summary-blue-nine.vercel.app](https://result-summary-blue-nine.vercel.app)
 
 ## Features
 * **Responsive Layout:** Adapts smoothly from a side-by-side desktop view to a stacked mobile layout using Flexbox and CSS media queries.
