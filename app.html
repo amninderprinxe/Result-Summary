@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyApp</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #acb0b3;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            max-width: 820px;          /* Keeps it neat on large screens */
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            background-color: #ffffff;
+        }
+
+        .left-container {
+            background-color: rgb(85, 63, 228);
+            padding: 30px 25px;
+            border-radius: 25px;
+            flex: 1;                   /* Takes 50% width on desktop */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .left-container h2 {
+            color: #d6d4f7;
+            margin-bottom: 10px;
+        }
+
+        .left-container h3 {
+            font-size: 16px;
+            font-weight: normal;
+            color: rgb(215, 213, 240);
+            line-height: 1.4;
+            max-width: 260px;
+            margin: 15px auto 0;
+        }
+
+        .circle {
+            background-color: #c8c7cf;
+            height: 200px;
+            width: 200px;
+            margin: 20px auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid gray;
+        }
+
+        #dabba1 {
+            font-size: 64px;
+            font-weight: bold;
+            color: rgb(2, 2, 2);
+            line-height: 1;
+        }
+
+        #dabba2 {
+            font-size: 20px;
+            color: #000000;
+            margin-top: 5px;
+        }
+
+        .right-container {
+            background-color: #ffffff;
+            text-align: left;
+            padding: 30px 25px;
+            flex: 1;                   /* Takes 50% width on desktop */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .right-container h2 {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Shared class so you don't repeat styles 4 times */
+        .summary-item {
+            background-color: rgb(243, 210, 210);
+            width: 100%;               /* Responsive instead of fixed 400px */
+            min-height: 55px;
+            margin-top: 12px;
+            border-radius: 10px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-left h3 {
+            font-size: 16px;
+        }
+
+        .score h3 {
+            font-size: 16px;
+        }
+
+        .icon {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        /* Button styled directly (removes the grey border box) */
+        .continue-btn {
+            background-color: rgb(85, 63, 228);
+            color: #ffffff;
+            width: 100%;
+            margin-top: 25px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+
+        .continue-btn:hover {
+            background-color: rgb(65, 45, 200);
+        }
+
+        /* Mobile / Small Tablet Responsive Rule */
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+            }
+
+            .app-container {
+                flex-direction: column; /* Stacks Left on top of Right */
+                border-radius: 20px;
+            }
+
+            .left-container {
+                border-radius: 0 0 25px 25px;
+                padding: 25px 20px;
+            }
+
+            .circle {
+                height: 150px;
+                width: 150px;
+            }
+
+            #dabba1 {
+                font-size: 50px;
+            }
+
+            #dabba2 {
+                font-size: 16px;
+            }
+
+            .right-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="left-container">
+            <h2>Your Result</h2>
+            <div class="circle">
+                <div>
+                    <div id="dabba1">76</div>
+                    <div id="dabba2">of 100</div>
+                </div>
+            </div>
+            <h1 style="color: rgb(255, 255, 255); margin-top: 10px;">Great</h1>
+            <h3>You scored higher than 65% of the people who have taken these tests.</h3>
+        </div>
+
+        <div class="right-container">
+            <div>
+                <h2>Summary</h2>
+
+                <div class="summary-item">
+                    <div class="item-left">
+                        <img class="icon" src="images/icon-reaction.svg" alt="Reaction Icon">
+                        <h3>Reaction Time</h3>
+                    </div>
+                    <div class="score">
+                        <h3>80/100</h3>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="item-left">
+                        <img class="icon" src="images/icon-memory.svg" alt="Memory Icon">
+                        <h3>Memory</h3>
+                    </div>
+                    <div class="score">
+                        <h3>75/100</h3>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="item-left">
+                        <img class="icon" src="images/icon-verbal.svg" alt="Verbal Icon">
+                        <h3>Verbal Skills</h3>
+                    </div>
+                    <div class="score">
+                        <h3>85/100</h3>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="item-left">
+                        <img class="icon" src="images/icon-visual.svg" alt="Visual Icon">
+                        <h3>Visual Skills</h3>
+                    </div>
+                    <div class="score">
+                        <h3>85/100</h3>
+                    </div>
+                </div>
+            </div>
+
+            <button class="continue-btn" type="button">Continue</button>
+        </div>
+    </div>
+</body>
+
+</html>
